@@ -20,7 +20,7 @@
 - 실행 환경: 웹 브라우저 및 VS Code Live Server
 - 저장소: GitHub
 
-GitHub 저장소: https://github.com/qpalzm1017/portfolio-oop
+GitHub 저장소: [https://github.com/qpalzm1017/portfolio-oop](https://github.com/qpalzm1017/portfolio-oop-improvement)
 
 ## 2. 기존 코드와 개선한 코드 비교
 
