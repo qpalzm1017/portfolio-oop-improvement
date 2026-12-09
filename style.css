@@ -954,3 +954,75 @@ footer > a:last-child {
     flex-wrap: wrap;
     gap: 8px;
 }
+
+
+/* 프로젝트 검색 및 선택 영역 */
+.project-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+/* 검색창 */
+.project-controls input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px 16px;
+    border: 1px solid #e5e2f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #292832;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 선택 메뉴 */
+.project-controls select {
+    padding: 13px 34px 13px 14px;
+    border: 1px solid #e5e2f0;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #454252;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+/* 입력 및 선택 시 */
+.project-controls input:focus,
+.project-controls select:focus {
+    border-color: #9585e8;
+    box-shadow: 0 0 0 3px rgba(149, 133, 232, 0.12);
+}
+
+/* 초기화 버튼 */
+.project-controls button {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #eeeafd;
+    color: #7564c5;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.project-controls button:hover {
+    background: #e2dcfa;
+}
+
+/* 모바일 화면 */
+@media (max-width: 600px) {
+    .project-controls input {
+        flex-basis: 100%;
+    }
+
+    .project-controls select {
+        flex: 1;
+        min-width: 0;
+    }
+}

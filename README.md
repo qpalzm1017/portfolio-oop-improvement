@@ -1,77 +1,122 @@
-### https://qpalzm1017.github.io/qpalzm1017/
-# 👋 Hi
+# Portfolio OOP Improvement
 
-### 🎮 Game Developer & Frontend Developer
+## 1. 프로젝트 소개
 
-안녕하세요! 컴퓨터공학을 전공하고 있는 학생입니다.
+기존에 제작한 개인 포트폴리오 웹사이트의 Projects 영역을 객체지향 프로그래밍(OOP)을 활용하여 개선한 프로젝트입니다.
 
-게임 개발과 프론트엔드 개발에 관심이 있으며,
-다양한 프로젝트를 진행하면서 개발 역량을 키워가고 있습니다.
+기존에는 프로젝트 정보가 HTML에 직접 작성되어 있어 프로젝트를 추가하거나 화면 표시 방식을 변경할 때 HTML을 수정해야 했습니다.
 
----
+이를 개선하기 위해 JavaScript 클래스를 활용하여 프로젝트 데이터 관리, 검색 및 필터링, 화면 출력 기능을 분리했습니다.
 
-### 🚀 About Me
+또한 사용자가 원하는 언어와 표시 방식을 선택할 수 있도록 기능을 추가했습니다.
 
-- 🎓 Computer Science Student
-- 🎮 Interested in Game Development
-- 🌐 Interested in Frontend Development
-- 💻 Learning by building projects
-- 🌱 Always trying to learn something new
+## 2. 개선 목표
 
-### 🛠️ Tech Stack
+- 프로젝트 정보를 객체 단위로 관리하기
+- 프로젝트 검색 및 기술 태그 필터링 기능 추가
+- 한국어와 영어 표시 전환 기능 추가
+- 카드형과 목록형 표시 방식 선택 기능 추가
+- 각 클래스의 역할을 분리하여 코드의 재사용성과 유지보수성 높이기
 
-**Languages**
-- Python
-- C++
+## 3. 주요 기능
 
-**Frontend**
-- HTML
-- CSS
-- JavaScript (Learning)
+### 3.1 프로젝트 검색
 
-**Tools**
-- Git & GitHub
-- VS Code
-- Docker (Learning)
+프로젝트 제목, 설명, 카테고리, 기술 태그를 기준으로 검색할 수 있습니다.
 
-### 📂 Projects
+### 3.2 기술 태그 필터링
 
-**1. HUFS Escape**
-- Python과 Pygame을 활용한 게임 프로젝트
-- 학교를 배경으로 한 탈출 게임
+Python, Pygame, FastAPI 등의 기술 태그를 선택하여 관련 프로젝트만 표시할 수 있습니다.
 
-**2. Search Engine**
-- Python FastAPI와 SQLite를 활용한 검색엔진 프로젝트
-- 검색어에 따라 문서를 검색하고 결과를 정렬하는 기능 구현
+### 3.3 언어 전환
 
----
+한국어와 영어 중 원하는 언어를 선택할 수 있습니다. 언어를 변경하면 프로젝트 제목과 설명, 프로젝트 링크 문구가 선택한 언어에 맞게 변경됩니다.
 
-### 🎯 My Goals
+### 3.4 표시 방식 전환
 
-- Improve my game development skills
-- Learn frontend development
-- Build interesting and useful projects
-- Become a developer who keeps growing
+프로젝트를 카드형 또는 목록형으로 표시할 수 있습니다.
 
----
+### 3.5 초기화
 
-### 📫 Contact
+검색어와 태그 필터를 초기화하여 전체 프로젝트를 다시 표시할 수 있습니다.
 
-- GitHub: [@qpalzm1017](https://github.com/qpalzm1017)
+## 4. 객체지향 설계
 
+각 클래스가 하나의 주요 책임을 담당하도록 역할을 분리했습니다.
 
+| 클래스 | 역할 |
+|---|---|
+| Project | 프로젝트 정보 저장 및 검색 관련 기능 |
+| ProjectCollection | 프로젝트 목록 관리, 검색 및 필터링 |
+| ProjectTranslator | 한국어와 영어 번역 정보 관리 |
+| ProjectRenderer | 프로젝트 화면 출력 및 표시 방식 관리 |
+| PortfolioApp | 사용자 입력 이벤트 처리 및 각 객체 연결 |
 
-<!--
-**qpalzm1017/qpalzm1017** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### 클래스별 역할
 
-Here are some ideas to get you started:
+**Project**
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+프로젝트 하나의 정보를 관리합니다. 제목과 설명 등의 필수 정보가 올바른지 검사하고, 검색어와 일치하는지 확인합니다.
+
+**ProjectCollection**
+
+여러 Project 객체를 관리합니다. 중복된 프로젝트 ID 등록을 방지하고 검색 및 태그 필터링을 담당합니다.
+
+**ProjectTranslator**
+
+선택한 언어에 맞는 프로젝트 제목과 설명을 반환합니다. 지원하지 않는 언어가 입력되면 오류를 발생시킵니다.
+
+**ProjectRenderer**
+
+프로젝트 데이터를 실제 HTML 화면으로 출력합니다. 카드형과 목록형 표시 방식을 관리합니다.
+
+**PortfolioApp**
+
+검색창, 태그 선택, 언어 선택, 표시 방식 선택 등의 사용자 이벤트를 처리합니다. 각 객체의 기능을 연결하여 전체 프로그램을 실행합니다.
+
+## 5. 객체지향 적용의 장점
+
+기능별로 클래스를 분리하면서 각 클래스의 역할을 명확하게 만들 수 있었습니다.
+
+프로젝트 데이터와 화면 출력 기능을 분리하여 화면 디자인을 변경하더라도 프로젝트 데이터 관리 코드를 크게 수정하지 않아도 됩니다.
+
+또한 번역 기능을 별도의 클래스로 분리하여 언어 관련 기능을 독립적으로 관리할 수 있게 되었습니다.
+
+새로운 프로젝트를 추가하거나 기능을 수정할 때에도 관련 클래스 중심으로 작업할 수 있다는 장점이 있습니다.
+
+## 6. 테스트 결과
+
+다음 항목을 직접 테스트했습니다.
+
+| 테스트 항목 | 결과 |
+|---|---|
+| 프로젝트 검색 | 정상 작동 |
+| 기술 태그 필터링 | 정상 작동 |
+| 한국어·영어 전환 | 정상 작동 |
+| 카드형·목록형 전환 | 정상 작동 |
+| 검색 및 필터 초기화 | 정상 작동 |
+| 빈 프로젝트 제목 입력 | 오류 발생 확인 |
+| 빈 프로젝트 설명 입력 | 오류 발생 확인 |
+| 배열이 아닌 기술 태그 입력 | 오류 발생 확인 |
+| 중복 프로젝트 등록 | 오류 발생 확인 |
+| 지원하지 않는 언어 입력 | 오류 발생 확인 |
+| 지원하지 않는 표시 방식 입력 | 오류 발생 확인 |
+
+## 7. 기존 방식과 개선 후 비교
+
+| 구분 | 기존 포트폴리오 | 개선 후 포트폴리오 |
+|---|---|---|
+| 프로젝트 관리 | HTML에 직접 작성 | Project 객체로 관리 |
+| 프로젝트 표시 | 고정된 카드 형태 | 카드형·목록형 선택 |
+| 검색 | 별도 검색 기능 없음 | 키워드 검색 지원 |
+| 필터링 | 별도 필터 기능 없음 | 기술 태그 필터링 |
+| 언어 | 한국어 중심 | 한국어·영어 전환 |
+| 코드 구조 | 화면 중심으로 구성 | 클래스별 책임 분리 |
+
+## 8. 한계 및 개선 방향
+
+현재는 프로젝트 번역 정보를 한국어와 영어 두 가지로 관리하고 있으며, 프로젝트 개수가 많아지면 번역 데이터 관리가 복잡해질 수 있습니다.
+
+또한 새로운 표시 방식이나 언어를 추가하려면 관련 클래스의 수정이 필요합니다.
+
+앞으로는 프로젝트 데이터와 번역 데이터를 더 체계적으로 관리하고, 새로운 표시 방식과 언어를 쉽게 추가할 수 있도록 개선하고 싶습니다.
