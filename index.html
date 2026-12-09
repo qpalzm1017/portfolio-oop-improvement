@@ -179,90 +179,24 @@
         <h2>Things I've<br>built.</h2>
     </div>
 
-    <div class="project-grid">
+<div class="project-controls">
+    <input
+        type="search"
+        id="project-search"
+        placeholder="프로젝트 이름 또는 기술 검색..."
+        aria-label="프로젝트 검색"
+    >
 
-        <!-- HUFS Escape -->
-        <article class="project-card project-purple featured-project">
+    <select id="project-tag-filter">
+        <option value="">전체 태그</option>
+    </select>
 
-            <div class="project-cover game-cover">
-                
-                <img
-  src="images/스크린샷 2026-11-22 225405.png"
-  alt="HUFS ESCAPE 게임 화면"
-  class="project-screenshot"
->
-                <h3>HUFS ESCAPE</h3>
-               
-            </div>
+    <button id="project-reset" type="button">
+        초기화
+    </button>
+</div>
 
-            <div class="project-info">
-
-                <div class="project-top">
-                    <span>GAME DEVELOPMENT</span>
-                    <span>01</span>
-                </div>
-
-                <h3>HUFS Escape</h3>
-
-                <p>
-                    한국외국어대학교를 배경으로 한
-                    캠퍼스 탈출 게임입니다.
-                    Python과 Pygame을 활용해 제작했습니다.
-                </p>
-
-                <div class="project-tech">
-                    <span>Python</span>
-                    <span>Pygame</span>
-                </div>
-
-                <a href="https://github.com/qpalzm1017/hufs_escape"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Explore Project ↗
-                </a>
-
-            </div>
-
-        </article>
-
-        <!-- Search Engine -->
-        <article class="project-card project-blue">
-
-            <div class="project-cover search-cover">
-                <span class="cover-label">BACKEND PROJECT</span>
-                <div class="cover-emoji">🔎</div>
-                <h3>SEARCH ENGINE</h3>
-                <p>FIND WHAT MATTERS.</p>
-            </div>
-
-            <div class="project-info">
-
-                <div class="project-top">
-                    <span>BACKEND DEVELOPMENT</span>
-                    <span>02</span>
-                </div>
-
-                <h3>Search Engine</h3>
-
-                <p>
-                    Python FastAPI와 SQLite를 활용해
-                    문서를 검색하고 결과를 정렬하는
-                    검색엔진 프로젝트입니다.
-                </p>
-
-                <div class="project-tech">
-                    <span>Python</span>
-                    <span>FastAPI</span>
-                    <span>SQLite</span>
-                </div>
-
-                <h4>-진행중-</h4>
-
-            </div>
-
-        </article>
-
-    </div>
+<div class="project-grid" id="project-grid"></div>
 
 </section>
 
@@ -315,5 +249,6 @@
 
     typing();
 </script>
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>
