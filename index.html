@@ -179,6 +179,7 @@
         <h2>Things I've<br>built.</h2>
     </div>
 
+
 <div class="project-controls">
     <input
         type="search"
@@ -191,10 +192,23 @@
         <option value="">전체 태그</option>
     </select>
 
+    <select id="project-language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+    </select>
+
+    <select id="project-display">
+        <option value="card">카드형</option>
+        <option value="list">목록형</option>
+    </select>
+
     <button id="project-reset" type="button">
         초기화
     </button>
 </div>
+
+<div class="project-grid" id="project-grid"></div>
+
 
 <div class="project-grid" id="project-grid"></div>
 

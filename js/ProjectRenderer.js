@@ -2,10 +2,23 @@
 export class ProjectRenderer {
     constructor(container) {
         this.container = container;
+        this.displayMode = "card";
     }
 
-    // 프로젝트 목록을 화면에 표시
-    render(projects) {
+setDisplayMode(mode) {
+    if (mode !== "card" && mode !== "list") {
+        throw new Error("지원하지 않는 표시 방식입니다.");
+    }
+
+    this.displayMode = mode;
+
+    this.container.classList.toggle(
+        "project-list",
+        mode === "list"
+    );
+}
+
+    render(projects, translator) {
         this.container.innerHTML = "";
 
         if (projects.length === 0) {
@@ -18,15 +31,19 @@ export class ProjectRenderer {
         }
 
         projects.forEach(project => {
-            const card = this.createCard(project);
+            const card = this.createCard(project, translator);
             this.container.appendChild(card);
         });
     }
 
-    // 프로젝트 카드 하나 생성
-    createCard(project) {
+    createCard(project, translator) {
         const card = document.createElement("article");
-        card.className = "project-card";
+
+        card.className = this.displayMode === "card"
+            ? "project-card"
+            : "project-card project-list-item";
+
+        const translated = translator.translate(project);
 
         const info = document.createElement("div");
         info.className = "project-info";
@@ -36,10 +53,10 @@ export class ProjectRenderer {
         category.textContent = project.category;
 
         const title = document.createElement("h3");
-        title.textContent = project.title;
+        title.textContent = translated.title;
 
         const description = document.createElement("p");
-        description.textContent = project.description;
+        description.textContent = translated.description;
 
         const tagContainer = document.createElement("div");
         tagContainer.className = "project-tech";
@@ -53,7 +70,9 @@ export class ProjectRenderer {
 
         const link = document.createElement("a");
         link.href = project.link;
-        link.textContent = "View Project →";
+        link.textContent = translator.language === "ko"
+            ? "프로젝트 보기 →"
+            : "View Project →";
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 

@@ -2,7 +2,6 @@
 import { Project } from "./Project.js";
 import { ProjectCollection } from "./ProjectCollection.js";
 
-// 포트폴리오 프로젝트 데이터
 const project1 = new Project(
     1,
     "외대탈출 (HUFS Escape)",
@@ -11,6 +10,17 @@ const project1 = new Project(
     ["Python", "Pygame", "Game"],
     "https://github.com/qpalzm1017/hufs_escape"
 );
+
+project1.translations = {
+    ko: {
+        title: "외대탈출 (HUFS Escape)",
+        description: "Python과 Pygame을 활용하여 제작한 외대 캠퍼스 탈출 게임입니다."
+    },
+    en: {
+        title: "HUFS Escape",
+        description: "A campus escape game developed using Python and Pygame."
+    }
+};
 
 const project2 = new Project(
     2,
@@ -21,7 +31,17 @@ const project2 = new Project(
     "https://github.com/qpalzm1017"
 );
 
-// 프로젝트 목록 생성
+project2.translations = {
+    ko: {
+        title: "검색 엔진",
+        description: "Python FastAPI와 SQLite를 활용하여 구현한 검색엔진 프로젝트입니다."
+    },
+    en: {
+        title: "Search Engine",
+        description: "A search engine project built with Python FastAPI and SQLite."
+    }
+};
+
 export const projects = new ProjectCollection([
     project1,
     project2
